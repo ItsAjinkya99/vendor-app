@@ -28,13 +28,13 @@ export class AuthService {
     return this.http.get<{ status: boolean }>(this.url + '/vendor/authstatus').pipe(
       map((res) => {
         console.log("api call made:", res);
-        if (this.isBrowser) {
+        /* if (this.isBrowser) {
           const user = localStorage.getItem('user');
           console.log("user in local storage:", user);
           if (user) {
             return true;
           }
-        }
+        } */
         this.authState.set(res.status);
         return res.status;
       }),
