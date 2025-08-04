@@ -1,0 +1,40 @@
+<app-toolbar [title]="'My Green App'"></app-toolbar>
+
+<form #form="ngForm" (ngSubmit)="addShop(form)" class="shop-form">
+  <div class="form-header">
+    <h3>Add new shop</h3>
+  </div>
+
+  <div class="form-container">
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Shop name</mat-label>
+      <input matInput name="name" type="text" placeholder="Shop name" ngModel required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Shop contact number</mat-label>
+      <input matInput name="contact" type="text" placeholder="Shop contact number" ngModel required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Address</mat-label>
+      <input matInput name="address" type="text" placeholder="Address" ngModel required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field" (click)="getUsers()">
+      <mat-label>Select assigned user</mat-label>
+      <mat-select name="userId" [(ngModel)]="assignedUser" [ngModelOptions]="{ standalone: true }">
+        @for (user of users; track user) {
+        <mat-option [value]="user.id">
+          {{ user.firstname }}
+        </mat-option>
+        }
+      </mat-select>
+
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid" class="submit-button">
+      Add shop
+    </button>
+  </div>
+</form>

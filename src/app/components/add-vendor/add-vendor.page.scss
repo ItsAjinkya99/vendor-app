@@ -1,0 +1,5 @@
+.content-area {
+  padding: 16px;
+  min-height: calc(100vh - 64px); // subtracting toolbar height
+  background-color: #fafafa; // optional background
+}

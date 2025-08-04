@@ -1,0 +1,14 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <!-- Back button -->
+  <button mat-icon-button [routerLink]="['/home/tab1']">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+
+  <!-- Title centered -->
+  <span class="header-title">{{ title }}</span>
+
+  <!-- Logout icon -->
+  <button mat-icon-button (click)="logout()" class="logout-button">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>

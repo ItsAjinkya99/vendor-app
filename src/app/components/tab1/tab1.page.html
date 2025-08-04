@@ -1,0 +1,27 @@
+<app-toolbar [title]="'My Green App'"></app-toolbar>
+
+<div class="content-wrapper">
+<router-outlet></router-outlet>
+  <!-- Optional Banner / Slider Area -->
+  <div class="border-bottom">
+    <div class="slide-container-div">
+      <!-- Add your image slider or promo content here -->
+    </div>
+  </div>
+
+  <!-- Shops Nearby Section -->
+  <section class="shops-section">
+    <h3>Shops nearby</h3>
+    <p>Discover new vegetables near you</p>
+
+    <mat-list>
+      @for (shop of shops; track shop) {
+        <mat-list-item [routerLink]="'../shop/' + shop.id">
+          <img matListAvatar src="" alt="Shop image" />
+          <div matLine>{{ shop.name }}</div>
+        </mat-list-item>
+      }
+    </mat-list>
+  </section>
+
+</div>

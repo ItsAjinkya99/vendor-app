@@ -1,0 +1,44 @@
+.content-container {
+  padding: 16px;
+}
+
+.fullscreen {
+  height: 100vh;
+  overflow: auto;
+}
+
+.padded-block {
+  padding: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.mat-grid-container {
+  display: flex;
+  justify-content: center;
+}
+
+.mat-grid-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mat-col {
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.mat-md-6 {
+  width: 50%;
+}
+
+.mat-lg-5 {
+  width: 41.6667%;
+}
+
+.mat-xs-12 {
+  width: 100%;
+}

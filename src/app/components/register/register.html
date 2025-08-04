@@ -1,0 +1,48 @@
+<!-- Material Toolbar/Header -->
+<mat-toolbar color="primary">
+    <span>register</span>
+</mat-toolbar>
+
+<!-- Material Content -->
+<div class="content-container" [class.fullscreen]="true">
+    <form [formGroup]="registerForm" (ngSubmit)="register(registerForm.value)">
+        <div class="mat-grid-container">
+            <div class="mat-grid-row mat-justify-center">
+                <div class="mat-col mat-md-6 mat-lg-5 mat-xs-12">
+
+                    <!-- Input Fields -->
+                    <div class="padded-block">
+                        <mat-form-field appearance="fill" class="full-width">
+                            <mat-label>First Name</mat-label>
+                            <input matInput type="text" formControlName="firstname" name="firstname" required>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="fill" class="full-width">
+                            <mat-label>Last Name</mat-label>
+                            <input matInput type="text" formControlName="lastname" name="lastname" required>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="fill" class="full-width">
+                            <mat-label>Email</mat-label>
+                            <input matInput type="email" formControlName="email" name="email" required>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="fill" class="full-width">
+                            <mat-label>Password</mat-label>
+                            <input matInput type="password" formControlName="password" name="password" required>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Register Button -->
+                    <div class="padded-block">
+                        <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid"
+                            class="full-width">
+                            Register
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

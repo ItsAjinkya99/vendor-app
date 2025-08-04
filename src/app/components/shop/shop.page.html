@@ -1,0 +1,9 @@
+<!-- <app-toolbar [title]="'My Green App'"></app-toolbar> -->
+
+<div class="image-grid">
+  @for (image of images; track image) {
+  <div class="image-container">
+    <img [src]="imageUrl + image" class="img-thumbnail" alt="Image" />
+  </div>
+  }
+</div>

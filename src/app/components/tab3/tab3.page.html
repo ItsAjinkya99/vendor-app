@@ -1,0 +1,75 @@
+<app-toolbar [title]="'My Account'"></app-toolbar>
+
+<div class="content-wrapper">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Add a new Vegetable/Fruit to your shop</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form class="form-container">
+
+        <!-- Shop selection -->
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Choose shop(s) to add item(s)</mat-label>
+          <mat-select [(ngModel)]="shopId" name="shopId">
+            @for (shop of shops; track shop; let i = $index) {
+            <mat-option [value]="shop.id">
+              {{ shop.name }}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Vegetables -->
+        <mat-checkbox [(ngModel)]="vegetableChecked" name="vegetableChecked" (change)="getItems('vegetable')">
+          Vegetables
+        </mat-checkbox>
+
+        <mat-form-field appearance="outline" class="form-field" *ngIf="vegetableChecked">
+          <mat-label>Select vegetables</mat-label>
+          <mat-select multiple [(ngModel)]="addVegetables" name="addVegetables">
+            @for (vegetable of vegetables; track vegetable; let i = $index) {
+            <mat-option [value]="{vegetableId: vegetable.id}">
+              {{ vegetable.name }}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Fruits -->
+        <mat-checkbox [(ngModel)]="fruitChecked" name="fruitChecked" (change)="getItems('fruit')">
+          Fruits
+        </mat-checkbox>
+
+        <mat-form-field appearance="outline" class="form-field" *ngIf="fruitChecked">
+          <mat-label>Select fruits</mat-label>
+          <mat-select multiple [(ngModel)]="addFruits" name="addFruits">
+            @for (fruit of fruits; track fruit; let i = $index) {
+            <mat-option [value]="{fruitId: fruit.id}">
+              {{ fruit.name }}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <!-- File upload -->
+        <!-- <div class="file-upload">
+          <input type="file" accept="image/*" ng2FileSelect [uploader]="fileUploader" multiple />
+        </div> -->
+
+        <!-- <h2>Your files: {{ fileUploader.queue.length }}</h2>
+        <ul>
+          @for (item of fileUploader.queue; track item) {
+          <li>{{ item?.file?.name }}</li>
+          }
+        </ul> -->
+
+        <!-- Submit -->
+        <button mat-raised-button color="primary" (click)="addItems()" id="submitButton">
+          Add items
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
